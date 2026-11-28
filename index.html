@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta 5.4 Portafolio de Evidencias | Javier Enrique Acosta Oviedo</title>
+    <style>
+        :root { --uabc-green: #00723F; --uabc-dark: #004d2a; --uabc-gold: #C59B27; --bg-light: #f4f6f8; --text-dark: #1f2937; --text-muted: #4b5563; --white: #ffffff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        nav { background-color: var(--uabc-dark); padding: 0.75rem 1rem; position: sticky; top: 0; z-index: 900; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        nav a { color: var(--white); text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 0.3rem 0.6rem; border-radius: 6px; }
+        header { background: linear-gradient(135deg, var(--uabc-dark) 0%, var(--uabc-green) 100%); color: var(--white); padding: 3rem 1.25rem; text-align: center; border-bottom: 6px solid var(--uabc-gold); }
+        .badge-uni { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid var(--uabc-gold); color: #fde68a; padding: 0.35rem 1rem; border-radius: 50px; font-size: 0.82rem; font-weight: 600; margin-bottom: 1rem; text-transform: uppercase; }
+        header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+        header p.subtitle { font-size: 1.1rem; color: #e5e7eb; margin-bottom: 1.5rem; }
+        .student-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem 1.8rem; background: rgba(0,0,0,0.28); padding: 1rem 1.25rem; border-radius: 12px; max-width: 950px; margin: 0 auto; font-size: 0.92rem; }
+        .student-info span strong { color: #fcd34d; }
+        main { max-width: 1200px; margin: 2.2rem auto; padding: 0 1.25rem; }
+        .section-title { text-align: center; margin-bottom: 1.5rem; }
+        .section-title h2 { font-size: 1.7rem; color: var(--uabc-dark); margin-bottom: 0.3rem; }
+        .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+        .filter-btn { background: var(--white); border: 1px solid #d1d5db; color: var(--text-dark); padding: 0.45rem 1rem; border-radius: 50px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+        .filter-btn.active { background: var(--uabc-green); color: var(--white); border-color: var(--uabc-green); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; }
+        .card { background: var(--white); border-radius: 14px; padding: 1.4rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--uabc-green); display: flex; flex-direction: column; justify-content: space-between; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem; gap: 0.5rem; }
+        .tag { background-color: #e6f4ea; color: var(--uabc-green); font-size: 0.74rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 6px; text-transform: uppercase; }
+        .date { font-size: 0.78rem; color: var(--text-muted); }
+        .card h3 { font-size: 1.12rem; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+        .btn { display: inline-block; width: 100%; text-align: center; background-color: var(--uabc-green); color: var(--white); padding: 0.7rem 1rem; border: none; border-radius: 8px; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .btn-external { background-color: #1d4ed8; }
+        .btn-video { background-color: #b91c1c; }
+        .reflection-section { margin-top: 3.5rem; background: var(--white); border-radius: 16px; padding: 2rem 1.5rem; box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-left: 8px solid var(--uabc-gold); }
+        .reflection-badge { display: inline-block; background-color: #fef3c7; color: #92400e; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 6px; text-transform: uppercase; margin-bottom: 0.75rem; }
+        .reflection-section h2 { color: var(--uabc-dark); font-size: 1.55rem; margin-bottom: 1rem; }
+        .reflection-section p { color: var(--text-dark); font-size: 0.98rem; margin-bottom: 1rem; }
+        .reflection-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .pillar-box { background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 1rem; }
+        .pillar-box h4 { color: var(--uabc-green); margin-bottom: 0.3rem; font-size: 0.96rem; }
+        .pillar-box p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.65); overflow-y: auto; padding: 1.5rem 0.75rem; }
+        .modal-content { background-color: var(--white); margin: auto; padding: 1.5rem; border-radius: 16px; max-width: 880px; width: 100%; position: relative; }
+        .close-btn { position: absolute; top: 1rem; right: 1.25rem; font-size: 1.8rem; font-weight: bold; color: var(--text-muted); cursor: pointer; }
+        .modal-body h2 { color: var(--uabc-green); font-size: 1.35rem; margin-bottom: 1rem; padding-right: 2rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; }
+        .modal-body h4 { color: var(--uabc-dark); margin-top: 1.1rem; margin-bottom: 0.4rem; }
+        .modal-body ul, .modal-body ol { margin-left: 1.3rem; margin-bottom: 1rem; }
+        .modal-body li { margin-bottom: 0.35rem; font-size: 0.94rem; }
+        .modal-body table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; display: block; overflow-x: auto; }
+        .modal-body th, .modal-body td { border: 1px solid #d1d5db; padding: 0.55rem; text-align: left; }
+        .modal-body th { background-color: var(--uabc-green); color: white; }
+        .highlight-box { background-color: #f0fdf4; border-left: 4px solid var(--uabc-green); padding: 0.9rem; border-radius: 6px; margin: 1rem 0; font-size: 0.92rem; }
+        footer { text-align: center; padding: 2rem 1rem; margin-top: 3rem; background-color: var(--uabc-dark); color: #d1d5db; font-size: 0.88rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#evidencias">Proyectos (17)</a>
+        <a href="#reflexion">Reflexión Profesional</a>
+    </nav>
+    <header id="inicio">
+        <div class="badge-uni">Universidad Autónoma de Baja California • FCAyS • Semana 16</div>
+        <h1>Meta 5.4: Portafolio Electrónico de Evidencias</h1>
+        <p class="subtitle">Materia: Tecnología para la Generación del Conocimiento</p>
+        <div class="student-info">
+            <span><strong>Alumno:</strong> Javier Enrique Acosta Oviedo</span>
+            <span><strong>Grupo:</strong> 406</span>
+            <span><strong>Docente:</strong> Martín Antonio Muñiz Grimaldo</span>
+            <span><strong>Entrega:</strong> 27 de noviembre de 2026</span>
+        </div>
+    </header>
+    <main>
+        <section id="evidencias">
+            <div class="section-title">
+                <h2>Proyectos Desarrollados Durante el Semestre</h2>
+                <p>Compilación organizada y corregida de las actividades y metas realizadas en el curso.</p>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterCards('all', this)">Todas (17)</button>
+                <button class="filter-btn" onclick="filterCards('u1', this)">Unidad 1 y 2</button>
+                <button class="filter-btn" onclick="filterCards('u3', this)">Unidad 3</button>
+                <button class="filter-btn" onclick="filterCards('u4', this)">Unidad 4</button>
+                <button class="filter-btn" onclick="filterCards('u5', this)">Unidad 5</button>
+            </div>
+            <div class="grid" id="cardsGrid">
+                <div class="card" data-cat="u1"><div><div class="card-header"><span class="tag">Actividad 1 • Tríptico</span><span class="date">22/08/2026</span></div><h3>Tecnologías de Información, Comunicación y Colaboración (TICC)</h3><p>Evolución histórica desde la escritura hasta las redes sociales, alfabetización digital y sistemas informáticos.</p></div><button class="btn" onclick="openModal('act1')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u1"><div><div class="card-header"><span class="tag">Meta 2.1 • Google Drive</span><span class="date">Semestre 2026</span></div><h3>Repositorio de Evidencias en la Nube</h3><p>Carpeta compartida en Google Drive con los archivos y prácticas correspondientes a la Meta 2.1.</p></div><a href="https://google.com" target="_blank" class="btn btn-external">Abrir carpeta en Drive ↗</a></div>
+                <div class="card" data-cat="u1"><div><div class="card-header"><span class="tag">Actividad 2 • Presentación</span><span class="date">30/08/2026</span></div><h3>Menú Herramientas de Google Docs y Correspondencia</h3><p>Revisión ortográfica, recuento de palabras, traducción, dictado por voz, citas y combinación de correspondencia.</p></div><button class="btn" onclick="openModal('act2')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u1"><div><div class="card-header"><span class="tag">Meta 2.4 • Gamma App</span><span class="date">Semestre 2026</span></div><h3>La Inteligencia Artificial</h3><p>Presentación interactiva creada en Gamma sobre conceptos, aplicaciones e impacto de la Inteligencia Artificial.</p></div><a href="https://gamma.app" target="_blank" class="btn btn-external">Ver presentación en Gamma ↗</a></div>
+                <div class="card" data-cat="u3"><div><div class="card-header"><span class="tag">Actividad 3 • Investigación</span><span class="date">Semestre 2026</span></div><h3>El Papel de la Empresa y Tipos de Emprendimiento</h3><p>Análisis económico de la empresa, efecto multiplicador, clasificación de emprendimientos y horarios (LFT).</p></div><button class="btn" onclick="openModal('act3')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u3"><div><div class="card-header"><span class="tag">Actividad 3.1 • Mapa</span><span class="date">03/10/2026</span></div><h3>Tipos de Contenido en Blackboard</h3><p>Estructura de herramientas en Blackboard: Actividades, Exámenes, Debates, Diarios y Documentos.</p></div><button class="btn" onclick="openModal('act3_1')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u3"><div><div class="card-header"><span class="tag">Meta 3.4 • Genially</span><span class="date">Semestre 2026</span></div><h3>Recurso Interactivo en Genially</h3><p>Contenido visual e interactivo desarrollado en la plataforma Genially para la Meta 3.4.</p></div><a href="https://genially.com" target="_blank" class="btn btn-external">Ver en Genially ↗</a></div>
+                <div class="card" data-cat="u3"><div><div class="card-header"><span class="tag">Actividad 4 • Diapositivas</span><span class="date">Semestre 2026</span></div><h3>El Papel de la Empresa en la Economía</h3><p>Funciones empresariales, clasificación de emprendimientos, apoyos en Baja California y trámites ante el SAT.</p></div><button class="btn" onclick="openModal('act4')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u3"><div><div class="card-header"><span class="tag">Actividad 5 • Infografía</span><span class="date">Semestre 2026</span></div><h3>Microsoft Excel: Conceptos y Funciones</h3><p>Estructura de libros y hojas de cálculo, fórmulas principales (SUMA, PROMEDIO, MAX, MIN) y utilidad.</p></div><button class="btn" onclick="openModal('act5')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u3"><div><div class="card-header"><span class="tag">Actividad 6 • Práctica Excel</span><span class="date">Semestre 2026</span></div><h3>Tablas de Datos y Gráficas Estadísticas</h3><p>Análisis de sueldos de empleados (barras y pastel) y evolución histórica de presupuestos (1998–2002).</p></div><button class="btn" onclick="openModal('act6')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u3"><div><div class="card-header"><span class="tag">Actividad 7 • Guía Visual</span><span class="date">Semestre 2026</span></div><h3>Google Meet: Videoconferencias y Colaboración</h3><p>Manual de uso de Google Meet: inicio de sesión institucional, funciones clave y buenas prácticas.</p></div><button class="btn" onclick="openModal('act7')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u3"><div><div class="card-header"><span class="tag">Actividad 8 • Multimedia</span><span class="date">Semestre 2026</span></div><h3>Evidencia en Video (YouTube)</h3><p>Material audiovisual elaborado como evidencia práctica para Tecnología para la Generación del Conocimiento.</p></div><a href="https://youtube.com" target="_blank" class="btn btn-video">▶ Ver Video en YouTube</a></div>
+                <div class="card" data-cat="u4"><div><div class="card-header"><span class="tag">Meta 4.1 • Infografía</span><span class="date">Octubre 2026</span></div><h3>Almacenamiento Físico y Copias de Seguridad</h3><p>Almacenamiento magnético (HDD), óptico (CD/DVD/Blu-ray) y electrónico (USB, SD, SSD).</p></div><button class="btn" onclick="openModal('meta4_1')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u4"><div><div class="card-header"><span class="tag">Meta 4.2 • Investigación</span><span class="date">06/10/2026</span></div><h3>Almacenamiento en la Nube vs. Medios Físicos</h3><p>Tabla comparativa (Discos ópticos, Cabinas NAS/SAN y Nube) y análisis de 10 plataformas cloud.</p></div><button class="btn" onclick="openModal('meta4_2')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u5"><div><div class="card-header"><span class="tag">Meta 5.1 • Práctica</span><span class="date">14/11/2026</span></div><h3>Gestores Bibliográficos: Zotero y Mendeley</h3><p>Comparativa entre Zotero y Mendeley, creación de colecciones y referencias en formato APA 7.ª ed.</p></div><button class="btn" onclick="openModal('meta5_1')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u5"><div><div class="card-header"><span class="tag">Meta 5.2 • Proyecto</span><span class="date">21/11/2026</span></div><h3>Herramientas APC y Proyecto en Trello</h3><p>Infografía sobre Trello, Monday, Asana y Meet, más planeación en Trello (Campaña ambiental).</p></div><button class="btn" onclick="openModal('meta5_2')">Ver contenido completo</button></div>
+                <div class="card" data-cat="u5"><div><div class="card-header"><span class="tag">Meta 5.4 • Divulgación</span><span class="date">26/11/2026</span></div><h3>Plataformas E-Learning y Sistemas LMS</h3><p>Proyecto de divulgación, infografía y matriz de Google Classroom, NEO LMS, Blackboard, Chamilo, Teams y Moodle.</p></div><button class="btn" onclick="openModal('meta5_4')">Ver contenido completo</button></div>
+            </div>
+        </section>
+        <section id="reflexion" class="reflection-section">
+            <span class="reflection-badge">Cierre del Curso • Reflexión Individual</span>
+            <h2>Importancia de las TICC en mi Futura Práctica Profesional</h2>
+            <p>A lo largo de la materia <strong>Tecnología para la Generación del Conocimiento</strong>, comprendí que las Tecnologías de la Información, Comunicación y Colaboración (TICC) han dejado de ser herramientas opcionales para convertirse en el eje operativo de cualquier organización moderna. En el ámbito de las ciencias administrativas y sociales, dominar plataformas en la nube, hojas de cálculo, gestores de información y sistemas de administración de proyectos permite transformar datos dispersos en decisiones estratégicas y bien fundamentadas.</p>
+            <p>En mi futura práctica profesional, el uso ético, crítico y eficiente de estas herramientas me permitirá optimizar procesos administrativos, coordinar equipos multidisciplinarios a distancia sin perder trazabilidad de las tareas, resguardar la integridad de la información institucional y comunicar propuestas de alto impacto. Más allá de operar programas específicos, el verdadero aprendizaje del curso radica en desarrollar la <strong>alfabetización digital y la capacidad de adaptación continua</strong> frente a la evolución tecnológica constante.</p>
+            <div class="reflection-pillars">
+                <div class="pillar-box"><h4>📊 Gestión y Análisis de Datos</h4><p>Uso de hojas de cálculo y sistemas en la nube para organizar recursos, evaluar presupuestos y respaldar decisiones.</p></div>
+                <div class="pillar-box"><h4>🤝 Colaboración y Liderazgo</h4><p>Coordinación de equipos mediante herramientas APC (Trello, Asana, Meet) con asignación clara de metas y tiempos.</p></div>
+                <div class="pillar-box"><h4>🔎 Rigor y Pensamiento Crítico</h4><p>Búsqueda responsable de información, evaluación de fuentes confiables y citación ética con gestores bibliográficos.</p></div>
+            </div>
+        </section>
+    </main>
+    <div id="activityModal" class="modal" onclick="closeOutside(event)"><div class="modal-content"><span class="close-btn" onclick="closeModal()">&times;</span><div id="modalBody" class="modal-body"></div></div></div>
+    <footer><p><strong>Meta 5.4: Portafolio Electrónico de Evidencias</strong> • Javier Enrique Acosta Oviedo • Grupo 406</p><p>Universidad Autónoma de Baja California — Facultad de Ciencias Administrativas y Sociales • 2026</p></footer>
+    <script>
+        const contents = {
+            act1: `<h2>Actividad 1: TICC</h2><p><strong>Fecha:</strong> 22/08/2026</p><h4>Orígenes y Evolución</h4><ul><li>Escritura (3500 a.C.), Imprenta (S. XV), Telégrafo/Teléfono (S. XIX), Radio/TV (S. XIX-XX), Computadoras/Internet (S. XX), WWW (1990s) y Smartphones (S. XXI).</li></ul><h4>Alfabetización Digital y Sistemas</h4><p>Habilidades para buscar, evaluar fuentes, detectar noticias falsas y proteger datos. Un sistema informático se compone de Hardware, Software, Datos, Usuarios y Redes.</p>`,
+            act2: `<h2>Actividad 2: Herramientas de Google Docs</h2><p><strong>Fecha:</strong> 30/08/2026</p><p>Incluye revisión ortográfica, recuento de palabras, traducción, escritura por voz, citas y combinación de correspondencia para generar cartas personalizadas automáticamente.</p>`,
+            act3: `<h2>Actividad 3: Empresa y Emprendimiento</h2><p>La empresa organiza recursos para producir bienes y servicios, generando un efecto multiplicador de 1.5 a 2.5 pesos por cada peso invertido (Mankiw, 2021). Clasificación: lineal vs. escalable, social, sostenible, franquicia y e-commerce.</p>`,
+            act3_1: `<h2>Actividad 3.1: Blackboard</h2><p><strong>Fecha:</strong> 03/10/2026</p><p>Herramientas de contenido: Actividad, Examen, Enlace a debates, Diario y Documento.</p>`,
+            act4: `<h2>Actividad 4: Empresa en la Economía</h2><p>Funciones empresariales, apoyos gubernamentales en Baja California (capacitación y financiamiento) y trámites ante el SAT y municipio.</p>`,
+            act5: `<h2>Actividad 5: Microsoft Excel</h2><p>Hoja de cálculo estructurada en libros, hojas, filas, columnas y celdas. Funciones principales: SUMA, PROMEDIO, MAX, MIN y CONTAR.</p>`,
+            act6: `<h2>Actividad 6: Tablas y Gráficas en Excel</h2><table><tr><th>Empleado</th><th>Sueldo</th><th>%</th></tr><tr><td>Javier</td><td>$4,000</td><td>18.9%</td></tr><tr><td>Miranda</td><td>$3,600</td><td>17.0%</td></tr><tr><td>José</td><td>$3,550</td><td>16.8%</td></tr><tr><td>Alexa</td><td>$3,500</td><td>16.5%</td></tr><tr><td>Samantha</td><td>$3,500</td><td>16.5%</td></tr><tr><td>Diana</td><td>$3,000</td><td>14.2%</td></tr></table>`,
+            act7: `<h2>Actividad 7: Google Meet</h2><p>Videollamadas institucionales, compartir pantalla, chat, levantar la mano, encuestas y grupos de trabajo.</p>`,
+            meta4_1: `<h2>Meta 4.1: Almacenamiento Físico</h2><p><strong>Magnético:</strong> HDD. <strong>Óptico:</strong> CD, DVD, Blu-ray. <strong>Electrónico:</strong> USB, SD, SSD. Importancia de realizar copias de seguridad periódicas.</p>`,
+            meta4_2: `<h2>Meta 4.2: Almacenamiento en la Nube</h2><p><strong>Fecha:</strong> 06/10/2026</p><p>Comparativa entre discos ópticos, cabinas NAS/SAN y servicios cloud (Google Drive, OneDrive, Dropbox, Mega, iCloud, Box, pCloud, Amazon, Sync.com y Nextcloud).</p>`,
+            meta5_1: `<h2>Meta 5.1: Gestores Bibliográficos</h2><p><strong>Fecha:</strong> 14/11/2026</p><p>Comparativa entre Zotero y Mendeley. Creación de colección y generación automática de referencias en estilo APA 7.ª edición.</p>`,
+            meta5_2: `<h2>Meta 5.2: Herramientas APC y Trello</h2><p><strong>Fecha:</strong> 21/11/2026 • Equipo: Javier Acosta y Nicole Lucio</p><p>Uso de Trello, Monday, Asana y Meet. Tablero práctico: Campaña de concientización ambiental.</p>`,
+            meta5_4: `<h2>Meta 5.4: Plataformas E-Learning</h2><p><strong>Fecha:</strong> 26/11/2026</p><p>Divulgación y matriz comparativa de Google Classroom, NEO LMS, Blackboard, Chamilo, Microsoft Teams y Moodle.</p>`
+        };
+        function openModal(id) { document.getElementById('modalBody').innerHTML = contents[id]; document.getElementById('activityModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('activityModal').style.display = 'none'; }
+        function closeOutside(e) { if (e.target.id === 'activityModal') closeModal(); }
+        function filterCards(cat, btn) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.card').forEach(c => { c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none'; }); }
+    </script>
+</body>
+</html>
